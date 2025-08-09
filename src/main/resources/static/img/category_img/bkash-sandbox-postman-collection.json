@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "bKash Sandbox API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Grant Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "username",
+            "value": "{{username}}",
+            "type": "text"
+          },
+          {
+            "key": "password",
+            "value": "{{password}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"app_key\": \"{{app_key}}\",\n    \"app_secret\": \"{{app_secret}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/checkout/token/grant",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "checkout",
+            "token",
+            "grant"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

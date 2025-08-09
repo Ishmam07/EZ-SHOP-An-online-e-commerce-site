@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Dashboard - EZ SHOP</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="/css/dashboard.css">
+	<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body id="dashboard-page">
+<section class="px-3">
+
+	<!-- Carousel Banner -->
+	<div id="homeCarousel" class="carousel slide" data-bs-ride="carousel">
+		<div class="carousel-inner">
+
+			<!-- 🧥 Banner 4 - Men’s Clothing -->
+			<div class="carousel-item active position-relative">
+				<img src="/img/banner4.jpg" class="d-block w-100 banner-img" alt="Men's Clothing">
+				<div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center hero-caption">
+					<h5 class="hero-subtitle">Discover the Trends</h5>
+					<h1 class="hero-title">Elevate Your Style<br>With Men’s Clothing</h1>
+					<p class="hero-desc">Upgrade your wardrobe with sleek, modern pieces designed for today’s man. Discover fashion that fits your style.</p>
+					<a href="http://localhost:8080/products?category=Men's Clothing" class="btn hero-btn mt-3">Browse Collection</a>
+				</div>
+			</div>
+
+			<!-- 💄 Banner 1 - Beauty -->
+			<div class="carousel-item position-relative">
+				<img src="/img/banner1.jpg" class="d-block w-100 banner-img" alt="Beauty Essentials">
+				<div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center hero-caption">
+					<h5 class="hero-subtitle">Glow With Confidence</h5>
+					<h1 class="hero-title">New Arrivals in<br>Beauty Essentials</h1>
+					<p class="hero-desc">Discover skincare and makeup that brings out your natural beauty. Shop top picks from trusted brands.</p>
+					<a href="http://localhost:8080/products?category=Beauty" class="btn hero-btn mt-3">Shop Now</a>
+				</div>
+			</div>
+
+			<!-- 🪑 Banner 2 - Furniture -->
+			<div class="carousel-item position-relative">
+				<img src="/img/banner2.png" class="d-block w-100 banner-img" alt="Furniture">
+				<div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center hero-caption">
+					<h5 class="hero-subtitle">Home Redefined</h5>
+					<h1 class="hero-title">Flat 20% Off on<br>Modern Furniture</h1>
+					<p class="hero-desc">Refresh your space with elegant and functional furniture. Style your dream home today.</p>
+					<a href="http://localhost:8080/products?category=Furniture" class="btn hero-btn mt-3">Explore</a>
+				</div>
+			</div>
+
+			<!-- 💻 Banner 3 - Electronics -->
+			<div class="carousel-item position-relative">
+				<img src="/img/banner3.jpg" class="d-block w-100 banner-img" alt="Electronics">
+				<div class="carousel-caption d-flex flex-column justify-content-center align-items-center text-center hero-caption">
+					<h5 class="hero-subtitle">Smarter Living Starts Here</h5>
+					<h1 class="hero-title">Top Deals on Electronics<br>and Home Essentials</h1>
+					<p class="hero-desc">Upgrade to the latest gadgets and appliances that simplify your lifestyle. Limited time offers!</p>
+					<a href="http://localhost:8080/products?category=Electronics" class="btn hero-btn mt-3">Explore</a>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Carousel controls -->
+		<button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+			<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Previous</span>
+		</button>
+		<button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+			<span class="carousel-control-next-icon" aria-hidden="true"></span>
+			<span class="visually-hidden">Next</span>
+		</button>
+	</div>
+
+
+	<!-- 🔽 Category Section -->
+	<div class="container-fluid mt-5 px-3">
+		<h4 class="fw-bold mb-4 text-center" style="color: #000;">Shop by Category</h4>
+		<div class="d-flex flex-wrap justify-content-center gap-4">
+			<div class="category-card text-center" th:each="c : ${category}">
+				<img th:src="@{'/img/category_img/' + ${c.imageName}}" alt="Category" class="category-img">
+				<a th:href="@{'/products?category=' + ${c.name}}" class="category-link">[[${c.name}]]</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- 🆕 Latest Products -->
+	<div class="container-fluid mt-5 px-3">
+		<h4 class="fw-bold mb-4" style="color: #000;">Latest Products</h4>
+		<div class="row">
+			<div class="col-md-3 mb-4" th:each="p : ${products}">
+				<div class="product-card text-center">
+					<img th:src="@{'/img/product_img/' + ${p.image}}" alt="Product" class="product-img">
+					<p class="product-title">
+						<a th:href="@{'/product/' + ${p.id}}">[[${p.title}]]</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</section>
+
+<!-- ✅ Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

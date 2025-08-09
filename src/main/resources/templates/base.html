@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+	<meta charset="ISO-8859-1">
+	<title>EZ SHOP</title>
+
+	<!-- Bootstrap -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+		  integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+		  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+	<!-- Custom CSS -->
+	<link rel="stylesheet" href="/css/style.css">
+
+	<style>
+		body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf0e6;
+            margin-top: 80px; /* space for fixed navbar */
+        }
+
+
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.85) !important; /* semi-transparent white */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #111 !important;
+        }
+
+        .nav-link.boxed {
+            border-radius: 0;
+            font-weight: 600;
+            color: #333 !important;
+            margin-right: 20px;
+            position: relative;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            text-decoration: none !important;
+        }
+
+        .nav-link.boxed:hover,
+        .nav-link.boxed:focus {
+            background-color: #2a2a2a;
+            color: #f1f1f1 !important;
+            border-radius: 6px;
+        }
+
+        .nav-link.boxed:hover::after,
+        .nav-link.boxed.active::after {
+            content: none;
+        }
+
+        .dropdown-menu {
+            border-radius: 0;
+            border: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #0dcaf0;
+        }
+
+        footer {
+            background-color: #111;
+            color: #eee;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .main-content {
+            padding-bottom: 4rem;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            width: 220px;
+            background-color: #f1f1f1;
+            color: #111;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 70px;
+            padding-left: 10px;
+        }
+
+        .sidebar a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #0dcaf0;
+            color: white;
+        }
+
+        .content-area {
+            margin-left: 230px;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                display: none;
+            }
+            .content-area {
+                margin-left: 0;
+            }
+            body {
+                margin-top: 60px; /* reduced for mobile */
+            }
+        }
+	</style>
+</head>
+
+<body>
+
+<!-- Top Info Bar -->
+<div class="top-bar">
+	<div class="scrolling-text">
+		<i class="fa-solid fa-truck"></i> Free shipping for 1000 taka or more
+		<span class="separator">|</span>
+		<i class="fa-solid fa-tag"></i> Get 10% off on all electronics
+		<span class="separator">|</span>
+		<i class="fa-solid fa-star"></i> New arrivals every week
+		<span class="separator">|</span>
+		<i class="fa-solid fa-tag"></i> Shop now and save big!
+		<span class="separator">|</span>
+		<i class="fa-solid fa-gift"></i> Exclusive deals every weekend
+		<span class="separator">|</span>
+		<i class="fa-solid fa-shield-alt"></i> Secure payment options
+		<span class="separator">|</span>
+		<i class="fa-solid fa-phone"></i> 24/7 Customer Support
+	</div>
+</div>
+
+
+
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+	<div class="container-fluid">
+		<a class="navbar-brand d-flex align-items-center gap-3" href="/">
+			<img src="/img/logo.png" alt="Logo" height="50" width="50" class="d-inline-block align-text-top">
+			<span class="fw-bold fs-4 text-dark">EZ SHOP</span>
+		</a>
+
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+				aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+
+		<div class="collapse navbar-collapse" id="navbarSupportedContent">
+			<!-- Centered Navigation Links -->
+			<ul class="navbar-nav d-flex flex-row justify-content-center align-items-center w-100 gap-5 mx-auto">
+				<th:block th:if="${user==null}">
+					<li class="nav-item"><a class="nav-link boxed" href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+				</th:block>
+
+				<th:block th:unless="${user==null}">
+					<li class="nav-item" th:if="${user.role=='ROLE_ADMIN'}"><a class="nav-link boxed" href="/admin/">Home</a></li>
+					<li class="nav-item" th:if="${user.role=='ROLE_USER'}"><a class="nav-link boxed" href="/">Home</a></li>
+				</th:block>
+
+				<li class="nav-item"><a class="nav-link boxed" href="/products">Store</a></li>
+
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle boxed" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Category</a>
+					<ul class="dropdown-menu">
+						<li th:each="c:${categorys}">
+							<a class="dropdown-item" th:href="@{'/products?category='+${c.name}}">[[${c.name}]]</a>
+						</li>
+					</ul>
+				</li>
+			</ul>
+
+			<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+				<th:block th:if="${user==null}">
+					<li class="nav-item">
+						<a class="nav-link boxed d-flex align-items-center gap-2" href="/signin">
+							<i class="fa-solid fa-right-to-bracket"></i>
+							<span>Login</span>
+						</a>
+					</li>
+
+					<li class="nav-item"><a class="nav-link boxed" href="/register">Register</a></li>
+					<li class="nav-item"><a class="nav-link boxed" href="/admin/">Admin</a></li>
+				</th:block>
+
+				<th:block th:if="${user!=null}">
+					<th:block th:if="${user.role=='ROLE_USER'}">
+						<li class="nav-item">
+							<a class="nav-link d-flex align-items-center" href="/user/cart" title="View Cart">
+								<i class="fa-solid fa-cart-shopping me-1" aria-hidden="true"></i>
+								<span class="cart-label">Cart</span>
+								<!-- compact badge for count -->
+								<span class="cart-badge ms-2 badge bg-info text-dark">[[${countCart}]]</span>
+							</a>
+						</li>
+					</th:block>
+
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+						   aria-expanded="false">
+							<i class="fa-solid fa-user"></i> [[${user.name}]]
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end">
+							<li th:if="${user.role=='ROLE_USER'}"><a class="dropdown-item" href="/user/profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+							<li th:if="${user.role=='ROLE_ADMIN'}"><a class="dropdown-item" href="/admin/profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+							<li th:if="${user.role=='ROLE_USER'}"><a class="dropdown-item" href="/user/user-orders">My Orders</a></li>
+							<li><a class="dropdown-item text-danger" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+							<li><hr class="dropdown-divider"></li>
+						</ul>
+					</li>
+				</th:block>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Content Area -->
+<div class="main-content content-area" th:replace="${content}"></div>
+
+<!-- Extended Footer -->
+<div class="extended-footer text-white py-4">
+	<div class="container">
+		<div class="row align-items-center">
+			<div class="col-md-6 pe-md-5 footer-left">
+				<h5 class="fw-bold">About EZ SHOP</h5>
+				<p class="mb-0">EZ SHOP is your go-to destination for the latest products, unbeatable deals, and reliable service. We are committed to delivering a seamless shopping experience across all categories.</p>
+			</div>
+			<div class="col-md-6 ps-md-5 footer-right">
+				<h5 class="fw-bold">Contact Us</h5>
+				<ul class="list-unstyled mb-0">
+					<li><i class="fa-solid fa-envelope me-2"></i> support@ezshop.com</li>
+					<li><i class="fa-solid fa-phone me-2"></i> +8801744338920</li>
+					<li><i class="fa-solid fa-location-dot me-2"></i> Dhaka, Bangladesh</li>
+					<li class="mt-2">
+						<a href="https://www.facebook.com/share/1C2wCzXCBN/" target="_blank" class="text-white me-3">
+							<i class="fab fa-facebook fa-lg"></i>
+						</a>
+						<a href="https://github.com/Ishmam07" target="_blank" class="text-white">
+							<i class="fab fa-github fa-lg"></i>
+						</a>
+					</li>
+				</ul>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Footer -->
+<footer class="text-white text-center mt-5">
+	<p>© 2025 EZ SHOP. All rights reserved.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.js"></script>
+<script type="text/javascript" src="/js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+		crossorigin="anonymous"></script>
+
+</body>
+</html>
